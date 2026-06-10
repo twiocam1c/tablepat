@@ -1,0 +1,38 @@
+appId: com.tablepat.pet
+productName: TablePat
+copyright: Copyright © 2024 TablePat
+directories:
+  output: release
+  buildResources: assets
+files:
+  - dist/**/*
+  - "!**/*.map"
+# 外部皮肤目录随安装包发布到 resources/skins，用户也可在
+# %APPDATA%/TablePat/skins 放入自制皮肤。
+extraResources:
+  - from: assets/skins
+    to: skins
+    filter:
+      - "**/*"
+win:
+  target:
+    - nsis
+    - portable
+  icon: assets/icon.png
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: TablePat
+mac:
+  target:
+    - dmg
+  icon: assets/icon.png
+  category: public.app-category.entertainment
+linux:
+  target:
+    - AppImage
+  icon: assets/icon.png
+  category: Utility

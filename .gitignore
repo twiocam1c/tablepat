@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+scripts/gen-assets.mjs
+*.log
+.DS_Store
+
+# Claude Code 本地配置
+.claude/

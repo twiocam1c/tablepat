@@ -1,0 +1,26 @@
+{
+  "name": "tablepat",
+  "version": "0.1.0",
+  "description": "像素风格桌面桌宠 - A pixel-art desktop pet",
+  "author": "TablePat",
+  "license": "MIT",
+  "main": "dist/main/main/index.js",
+  "scripts": {
+    "build:main": "tsc -p tsconfig.main.json && npm run build:preload",
+    "build:preload": "esbuild src/main/preload.ts --bundle --platform=node --format=cjs --external:electron --outfile=dist/main/main/preload.js",
+    "build:renderer": "esbuild src/renderer/index.ts --bundle --platform=browser --outfile=dist/renderer/index.js && node -e \"require('fs').cpSync('src/renderer/index.html','dist/renderer/index.html')\"",
+    "build": "npm run build:main && npm run build:renderer",
+    "gen:assets": "esbuild scripts/gen-assets.ts --bundle --platform=node --format=esm --outfile=scripts/gen-assets.mjs --external:node:* && node scripts/gen-assets.mjs",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prestart": "npm run build",
+    "start": "electron .",
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run build && electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  }
+}

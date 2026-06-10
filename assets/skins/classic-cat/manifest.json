@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "id": "classic-cat",
+  "name": "经典白粉猫（示例外部皮肤）",
+  "author": "TablePat",
+  "sheet": "sheet.png",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "actions": {
+    "idle": {
+      "row": 0,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    "sleep": {
+      "row": 2,
+      "frames": 4,
+      "fps": 3,
+      "loop": true
+    },
+    "dragged": {
+      "row": 3,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "fall": {
+      "row": 4,
+      "frames": 2,
+      "fps": 8,
+      "loop": true
+    },
+    "sit": {
+      "row": 5,
+      "frames": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "groom": {
+      "row": 6,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "happy": {
+      "row": 7,
+      "frames": 6,
+      "fps": 10,
+      "loop": false
+    },
+    "stretch": {
+      "row": 8,
+      "frames": 6,
+      "fps": 7,
+      "loop": false
+    }
+  }
+}
